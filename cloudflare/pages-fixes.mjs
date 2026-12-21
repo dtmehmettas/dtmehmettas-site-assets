@@ -111,9 +111,10 @@ function revise(html,l,p,title){
    person.url=profile;
    person.image=root+'assets/uploads/about/43755c61a40308e99d3c62dbdc0e9990.webp';
    person.alternateName=['Diş Hekimi Mehmet Taş','Dt. Mehmet Taş','MSc. Dt. Mehmet Taş'];
-   const personal=['https://www.instagram.com/dtmehmettas/','https://medium.com/@dt.mehmettas'];
+   const personal=['https://maps.google.com/?cid=11001605164961898691','https://www.instagram.com/dtmehmettas/','https://medium.com/@dt.mehmettas'];
    person.sameAs=[...new Set([...(person.sameAs||[]),...personal])];
    clinic.sameAs=(clinic.sameAs||[]).filter(url=>!personal.includes(url));
+   if(clinic.hasMap===personal[0])delete clinic.hasMap;
    person.workLocation={'@id':clinic['@id']};
    if(p===prefix || p===prefix+'basinda/')page.about=ref;
    if(p===prefix+'hakkimda/'){page.mainEntity=ref;page.about=ref;}
@@ -211,7 +212,7 @@ export default {async fetch(request,env,ctx){
  .on('#home-hero-description',{element(el){el.setInnerContent('MSc. Dt. Mehmet Taş, İstanbul Esenyurt’taki Özel Denttek Ağız ve Diş Sağlığı Polikliniği’nde implant tedavisi, ağız cerrahisi ve estetik diş hekimliği alanlarında çalışıyor.')}});
  if(p==='/hakkimda/')rewriter.on('h1',{element(el){el.setInnerContent('Diş Hekimi Mehmet Taş Kimdir?')}})
  .on('#info-section-title',{element(el){el.setInnerContent('Eğitimi ve çalışma alanları')}})
- .on('#info-section-desc',{element(el){el.setInnerContent('Diş Hekimi Mehmet Taş, 2009’da İstanbul Üniversitesi Diş Hekimliği Fakültesi’nden mezun oldu. 2020’de İtalya’daki UniCamillus Üniversitesi’nde Oral Cerrahi ve İmplantoloji yüksek lisansını tamamladı. İstanbul Esenyurt’taki Özel Denttek Ağız ve Diş Sağlığı Polikliniği’nde çalışıyor.')}})
+ .on('#info-section-desc',{element(el){el.setInnerContent('Diş Hekimi Mehmet Taş, 2009’da İstanbul Üniversitesi Diş Hekimliği Fakültesi’nden mezun oldu. 2020’de İtalya’daki UniCamillus Üniversitesi’nde Oral Cerrahi ve İmplantoloji yüksek lisansını tamamladı. İstanbul Esenyurt’taki Özel Denttek Ağız ve Diş Sağlığı Polikliniği’nde çalışıyor.');el.append(' <a href="https://maps.google.com/?cid=11001605164961898691" class="underline">Mehmet Taş’ın Google Haritalar profili</a>',{html:true})}})
  .on('a[href$="/hakkimda"].bg-primary-dark, a[href$="/hakkimda/"].bg-primary-dark',{element(el){el.setAttribute('href','/iletisim/')}})
  .on('#info-section-button',{element(el){el.setInnerContent('Klinik adresi ve randevu')}});
  if(title)rewriter.on('title',{element(e){e.setInnerContent(title)}}).on('meta[property="og:title"],meta[name="twitter:title"]',{element(e){e.setAttribute('content',title)}});

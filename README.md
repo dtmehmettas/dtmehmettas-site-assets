@@ -5,7 +5,7 @@
 ## Güncel sürüm
 
 - `cloudflare/public-snapshot/` altında 387 sayfa, 10 site haritası ve 273 kaynak bulunur. İçerikler Cloudflare tarafından işlenmiş çıktılardır. Mutlak bağlantılar canlı siteye gider.
-- `cloudflare/pages-fixes.mjs` ana alan adındaki sayfaları düzenleyen Worker kaynağıdır. Kaynak Pages projesi dtmehmettas, sürüm 5cfcb1fc-c6dc-443d-8967-c8c811538fdf. Worker sürümü 0f4a941bd27b469fa379eeb90d6a4c40.
+- `cloudflare/pages-fixes.mjs` ana alan adındaki sayfaları düzenleyen Worker kaynağıdır. Kaynak Pages projesi dtmehmettas, sürüm 5cfcb1fc-c6dc-443d-8967-c8c811538fdf. Worker sürümü c7a8dae542fc4dad92f8f12537e73120.
 - `cloudflare/form.mjs` özel e-posta adresleri çıkarılmış form Worker'ıdır. Kurulum için FORM_FROM ve FORM_TO gizli değişkenlerini ve MAIL_DTMEHMETTAS send_email bağlamasını Cloudflare'da tanımlayın. Mevcut üretim Worker'ı kendi adres yapılandırmasını koruyor.
 - `dtmehmettas.com.tr/Index/Contact*` form Worker'ına, `dtmehmettas.com.tr/*` genel Worker'a gider. www yönlendirmesi paylaşılan ayrı bir Worker tarafından yönetilir.
 

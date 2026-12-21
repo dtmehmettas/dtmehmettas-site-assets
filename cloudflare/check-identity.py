@@ -12,6 +12,10 @@ for f in root.rglob("index.html"):
     assert person["workLocation"]["@id"]==clinic["@id"], f
     assert "Diş Hekimi Mehmet Taş" in person["alternateName"], f
     assert not set(person["sameAs"]).intersection(clinic["sameAs"]), f
+    maps = "https://maps.google.com/?cid=11001605164961898691"
+    assert maps in person["sameAs"] and clinic.get("hasMap") != maps, f
+    if f == root/"hakkimda/index.html":
+        assert 'href="' + maps + '"' in doc, f
     lang=re.search(r'<html lang="([^"]+)"',doc)[1]
     prefix="/" if lang=="tr" else "/"+lang+"/"
     if 'id="blog-yazar"' in doc:
