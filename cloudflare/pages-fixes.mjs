@@ -59,7 +59,47 @@ const articleNav={
  pl:['Etapy leczenia implantologicznego','Jak wygląda pierwsza wizyta?'],
  bg:['Етапи на имплантологичното лечение','Как протича първият преглед?']
 };
+const evidenceText={
+ tr:['Kuru soket ağrısı için rutin antibiyotik önerilmez. Çekimden sonra ağrı artıyorsa aynı gün diş hekiminize başvurun.','Diş implantları herkes için uygun olmayabilir. Enfeksiyon, çevre dokularda hasar ve implant kaybı olası riskler arasındadır.','Çoğu implant sistemi titanyum veya zirkonyum oksit içerir. Malzemenin biyouyumlu olması cerrahi riskleri ortadan kaldırmaz. Muayenede kemik yapısı, kullanılan ilaçlar, sigara ve genel sağlık durumu birlikte değerlendirilir.'],
+ en:['Antibiotics are not routinely recommended for dry socket pain. Contact your dentist the same day if pain worsens after extraction.','Dental implants are not suitable for everyone. Risks include infection, injury to nearby tissues and implant loss.','Most implant systems use titanium or zirconium oxide. Biocompatibility does not eliminate surgical risks. Your dentist considers bone health, medicines, smoking and overall health.'],
+ fr:['Les antibiotiques ne sont pas recommandés en routine pour soulager une alvéolite. Si la douleur augmente après une extraction, consultez votre dentiste le jour même.','Les implants dentaires ne conviennent pas à tout le monde. Une infection, une lésion des tissus voisins ou la perte de l’implant sont possibles.','La plupart des systèmes implantaires utilisent du titane ou de l’oxyde de zirconium. La biocompatibilité ne supprime pas les risques chirurgicaux. Le dentiste évalue l’os, les traitements médicamenteux, le tabagisme et la santé générale.'],
+ de:['Bei Schmerzen durch eine trockene Alveole werden Antibiotika nicht routinemäßig empfohlen. Nehmen die Schmerzen nach der Zahnentfernung zu, kontaktieren Sie noch am selben Tag Ihre Zahnarztpraxis.','Zahnimplantate eignen sich nicht für alle. Mögliche Risiken sind Infektionen, Verletzungen benachbarter Gewebe und Implantatverlust.','Die meisten Implantatsysteme bestehen aus Titan oder Zirkonoxid. Biokompatibilität schließt Operationsrisiken nicht aus. Bei der Untersuchung werden Knochenangebot, Medikamente, Rauchen und Allgemeingesundheit berücksichtigt.'],
+ ru:['При боли из-за сухой лунки антибиотики обычно не рекомендуются. Если боль после удаления усиливается, обратитесь к стоматологу в тот же день.','Зубные имплантаты подходят не всем. Возможны инфекция, повреждение соседних тканей и потеря имплантата.','В большинстве систем используют титан или диоксид циркония. Биосовместимость не исключает хирургических рисков. Врач учитывает состояние кости, приём лекарств, курение и общее здоровье.'],
+ bg:['При болка от сух алвеолит обичайно не се препоръчват антибиотици. Ако болката след изваждането се усилва, потърсете стоматолог още същия ден.','Зъбните импланти не са подходящи за всеки. Възможни са инфекция, увреждане на съседни тъкани и загуба на импланта.','Повечето системи използват титан или циркониев диоксид. Биосъвместимостта не изключва хирургичните рискове. Стоматологът преценява състоянието на костта, приема на лекарства, тютюнопушенето и общото здраве.'],
+ pl:['Antybiotyki nie są rutynowo zalecane na ból suchego zębodołu. Jeśli ból po usunięciu zęba narasta, skontaktuj się z dentystą tego samego dnia.','Implanty stomatologiczne nie są odpowiednie dla każdego. Możliwe powikłania to zakażenie, uszkodzenie okolicznych tkanek i utrata implantu.','W większości systemów stosuje się tytan lub tlenek cyrkonu. Biozgodność nie wyklucza ryzyka operacyjnego. Dentysta ocenia stan kości, przyjmowane leki, palenie tytoniu i ogólny stan zdrowia.'],
+ ar:['لا يُنصح عادةً بالمضادات الحيوية لتسكين ألم السنخ الجاف. إذا ازداد الألم بعد الخلع فتواصل مع طبيب الأسنان في اليوم نفسه.','زراعة الأسنان لا تناسب الجميع. تشمل المخاطر المحتملة العدوى وتضرر الأنسجة المجاورة وفقدان الزرعة.','تستخدم معظم أنظمة الزرعات التيتانيوم أو أكسيد الزركونيوم. التوافق الحيوي لا يلغي مخاطر الجراحة. يقيّم الطبيب حالة العظم والأدوية والتدخين والحالة الصحية العامة.'],
+ fa:['برای درد حفره خشک معمولاً آنتی‌بیوتیک توصیه نمی‌شود. اگر درد پس از کشیدن دندان بیشتر شد، همان روز با دندان‌پزشک تماس بگیرید.','ایمپلنت دندان برای همه مناسب نیست. عفونت، آسیب به بافت‌های مجاور و از دست رفتن ایمپلنت از خطرات احتمالی هستند.','در بیشتر سیستم‌ها از تیتانیوم یا اکسید زیرکونیوم استفاده می‌شود. سازگاری زیستی خطرات جراحی را از بین نمی‌برد. دندان‌پزشک وضعیت استخوان، داروها، مصرف دخانیات و سلامت عمومی را بررسی می‌کند.']
+};
+function evidence(html,l,p,prefix){
+ const slug=p.slice(prefix.length),copy=evidenceText[l];
+ if(!copy||!slug.startsWith('blog/'))return html;
+ if(slug==='blog/implant-zararli-mi/'){
+   html=html.replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*/g,(_,a)=>a+copy[1])
+     .replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/,(_,a,b,c)=>{
+       const data=JSON.parse(b);
+       for(const node of data['@graph']||[])if(['BlogPosting','MedicalWebPage','WebPage'].includes(node['@type']))node.description=copy[1];
+       return a+JSON.stringify(data).replace(/</g,'\\u003c')+c;
+     });
+ }
+ const summary=/(<div class="ozet-cevap"[^>]*>\s*<strong>[^<]+<\/strong>)[\s\S]*?<\/div>/;
+ const link=(url,label)=>'<a class="underline"  href="'+url+'">'+label+'</a>';
+ if(slug==='blog/dis-cekimi-sonrasi-kuru-soket-alveolit-belirtiler-onleme-ve-tedavi/'){
+   html=html.replace(/(<div class="hekim-notu"[^>]*>)[^<]*<strong>[^<]*<\/strong>[^<]*Alveogyl[^<]*<\/div>/,'$1'+copy[0]+' '+link('https://www.sdcepdentalprescribing.nhs.scot/guidance/bacterial-infections/','SDCEP')+' · '+link('https://www.cochrane.org/evidence/CD006968_what-treatments-can-be-used-prevent-and-treat-alveolar-osteitis-dry-socket','Cochrane (2022)')+'</div>');
+   if(l==='tr')html=html.replace(summary,'$1 Çekimden birkaç gün sonra artan ve kulağa yayılabilen ağrı, kuru soket belirtisi olabilir. Diş hekimi çekim yerini muayene eder ve gerekirse yuvayı temizleyip ağrıyı hafifletmek için pansuman uygular.</div>')
+   .replace('Korkutucu görünür ama tanısı kolay, tedavisi hızlıdır.','Benzer şikâyetlere enfeksiyon da yol açabileceği için muayene gerekir.')
+   .replace(/Ateş, yüzde büyüyen şişlik[^<]+/,'Ateş veya artan yüz şişliği varsa acil değerlendirme gerekir. Nefes alma ya da yutma güçlüğünde veya durmayan yoğun kanamada 112’yi arayın.')
+   .replace('Literatür (hekim notundaki yaklaşımlarla ilgili okunabilecek yayınlar):','Sigara ve kuru soket riski üzerine sistematik derleme');
+ }
+ if(slug==='blog/implant-zararli-mi/'){
+   html=html.replace(summary,'$1 '+copy[1]+'</div>').replace(/<p>(?:İmplantlar, dokuyla|Non\. L'implant est en titane|Имплантите се правят|ایمپلنت از تیتانیوم|Implants are made of titanium|Implantate werden aus Titan|Импланты делают из титана|Czy implant szkodzi\? Nie|تُصنع الزرعات من التيتانيوم)[^<]*<\/p>/,'<p>'+copy[2]+' '+link('https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know','FDA — Dental Implants: What You Should Know')+'</p>');
+ }
+ if(p==='/blog/eksik-dis-icin-3-secenek/')html=html.replace(summary,'$1 Tek diş eksikliğinde boşluğu izlemek, köprü veya implant seçenekleri değerlendirilebilir. Geleneksel köprüde komşu dişler hazırlanır. İmplant cerrahi işlem gerektirir. Boşluğun yeri, çiğneme işlevi, komşu dişlerin sağlığı ve kemik miktarı seçimi etkiler.</div>').replace('yüzde 92sinde','yüzde 92’sinde').replace('<h2>Araştırmalar ne gösteriyor?</h2>','<h2>Araştırmalar ne gösteriyor?</h2><p>Tablodaki oranlar, tedavinin hiç sorun çıkarmadan sürdüğünü göstermez. Örneğin implant kemikte kalırken üzerindeki kronun yenilenmesi gerekebilir. '+link('https://doi.org/10.1111/j.1600-0501.2007.01439.x','Köprü ve implant karşılaştırması')+' · '+link('https://doi.org/10.1111/j.1600-0501.2012.02547.x','İmplant üstü tek kronlar')+'</p>');
+ return html;
+}
+
+
 function identity(html,l,p,prefix){
+ html=evidence(html,l,p,prefix);
  if(p===prefix+'iletisim/'){
   html=html.replace(/<p>[^<>]*(?:18:00|۱۸:۰۰|18h)[^<>]*<\/p>/g,block=>block
     .replace('18:00','22:00').replace('10:00','09:00').replace('16:00','20:00')
@@ -226,6 +266,7 @@ export default {async fetch(request,env,ctx){
  const href=l==='tr'?'/iletisim/':'/'+l+'/iletisim/';
  e.append('<a href="'+href+'" style="position:relative;z-index:2;pointer-events:auto;display:block;margin-top:10px;color:white;text-decoration:underline;text-underline-offset:3px;font-size:14px;line-height:1.4">'+places[l]+'</a>',{html:true});
  }});
+ if(p===prefix+'blog/')rewriter.on('a.sb-kart[href*="/implant-zararli-mi"] .sb-yazi p',{element(el){el.setInnerContent(evidenceText[l][1])}});
  let html=consent(identity(revise(await out.text(),l,p,title),l,p,prefix),l,p);
  if(html.includes('id="home-hero-title"'))html=html.replace('</head>',`<style>
  @media(max-width:1023px){

@@ -25,6 +25,7 @@ jobs:
           python3 check-output.py
           python3 check-links.py
           python3 check-identity.py
+          python3 check-evidence.py
       - name: Workers ve çevrimdışı form testleri
         run: |
           node --check pages-fixes.mjs
