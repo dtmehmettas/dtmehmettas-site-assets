@@ -39,6 +39,43 @@ function consent(html,l,p){
 }
 
 const quick={tr:'Hızlı iletişim',en:'Quick contact',de:'Schnellkontakt',ru:'Быстрая связь',ar:'تواصل سريع',fa:'تماس سریع',fr:'Contact rapide',pl:'Szybki kontakt',bg:'Бърз контакт'};
+
+const identityPages={
+ '/':['Diş Hekimi Mehmet Taş | Esenyurt ve Beylikdüzü, İstanbul','Diş Hekimi Mehmet Taş, Esenyurt’taki Özel Denttek Ağız ve Diş Sağlığı Polikliniği’nde çalışıyor. İmplant, ağız cerrahisi, muayene ve Beylikdüzü’nden ulaşım bilgileri.'],
+ '/hakkimda/':['Diş Hekimi Mehmet Taş Kimdir? | Eğitimi ve Mesleki Geçmişi','Diş Hekimi Mehmet Taş’ın İstanbul Üniversitesi ve UniCamillus’taki eğitimi, mesleki geçmişi ve Esenyurt Denttek Polikliniği’ndeki çalışma alanları.'],
+ '/iletisim/':['Diş Hekimi Mehmet Taş | Esenyurt Denttek Adres ve Randevu','Esenyurt Cumhuriyet Mahallesi, Nazım Hikmet Bulvarı No. 89/2. Beylikdüzü’nden yol tarifi, klinik saatleri ve Diş Hekimi Mehmet Taş için randevu telefonu.'],
+ '/basinda/':['Diş Hekimi Mehmet Taş | Televizyon Söyleşileri','Diş Hekimi Mehmet Taş’ın ağız ve diş sağlığı, diş estetiği ve tedavi seçenekleri üzerine televizyon söyleşileri.'],
+ '/implant/':['Diş İmplantı Rehberi | Diş Hekimi Mehmet Taş','Eksik diş için implant ne zaman düşünülür? Muayenede nelere bakıldığını, protez planlamasını ve tedavi sürecini Diş Hekimi Mehmet Taş anlatıyor.'],
+ '/dental-implant-tedavisi/':['Esenyurt’ta İmplant Tedavisi | Diş Hekimi Mehmet Taş','Diş Hekimi Mehmet Taş, Esenyurt’ta implant öncesi muayeneyi, kemik ve diş eti değerlendirmesini, tedavi aşamalarını ve iyileşme sürecini anlatıyor.']
+};
+const articleNav={
+ tr:['İmplant tedavisinin aşamaları','İlk muayenede neler değerlendirilir?'],
+ en:['Dental implant procedure','What happens at the first visit?'],
+ de:['Ablauf der Implantatbehandlung','Was passiert beim ersten Termin?'],
+ fr:['Étapes du traitement implantaire','Comment se déroule la première consultation ?'],
+ ru:['Этапы имплантации','Как проходит первый приём?'],
+ ar:['مراحل زراعة الأسنان','ماذا يحدث في الزيارة الأولى؟'],
+ fa:['مراحل درمان ایمپلنت','در اولین معاینه چه مواردی بررسی می‌شود؟'],
+ pl:['Etapy leczenia implantologicznego','Jak wygląda pierwsza wizyta?'],
+ bg:['Етапи на имплантологичното лечение','Как протича първият преглед?']
+};
+function identity(html,l,p,prefix){
+ if(p===prefix+'iletisim/'){
+  html=html.replace(/<p>[^<>]*(?:18:00|۱۸:۰۰|18h)[^<>]*<\/p>/g,block=>block
+    .replace('18:00','22:00').replace('10:00','09:00').replace('16:00','20:00')
+    .replace('۱۸:۰۰','۲۲:۰۰').replace('۱۰:۰۰','۰۹:۰۰').replace('۱۶:۰۰','۲۰:۰۰')
+    .replace('18h','22h').replace('10h','9h').replace('16h','20h'));
+ }
+ if(p==='/iletisim/')html=html.replace(/<h2>Adres ve ulaşım<\/h2>\s*<p>[^]*?<\/p>\s*<p>Beylikdüzü,[^]*?<\/p>/,
+ '<h2>Diş Hekimi Mehmet Taş hangi klinikte çalışıyor?</h2><p><a href="/hakkimda/">MSc. Dt. Mehmet Taş</a>, İstanbul’un Esenyurt ilçesindeki <strong>Özel Denttek Ağız ve Diş Sağlığı Polikliniği</strong> bünyesinde hasta kabul ediyor.</p><h2>Beylikdüzü’nden kliniğe nasıl gidilir?</h2><p>Navigasyonda <strong>Cumhuriyet Mahallesi, Nazım Hikmet Bulvarı No. 89/2, 34515 Esenyurt, İstanbul</strong> adresini kullanın. <a href="https://maps.google.com/?cid=11001605164961898691">Kliniği Google Haritalar’da açın</a> ve yol tarifi için bulunduğunuz noktayı seçin. Randevu saatini teyit etmek için <a href="tel:+905435588519">0543 558 85 19</a> numarasını arayabilirsiniz.</p>');
+ if(p===prefix+'blog/eksik-dis-icin-3-secenek/'){
+   const [implant,visit]=articleNav[l];
+   html=html.replace(/(<span[^>]+id="blog-yazar"[^>]*>.*?<\/span>[\s\S]{0,680}?<\/div>)/,
+     '$1<nav style="display:flex;gap:8px 20px;flex-wrap:wrap;font-size:14px;line-height:1.6;color:#204289;text-decoration:underline;margin:12px 0 22px"><a href="'+prefix+'dental-implant-tedavisi/">'+implant+'</a><a href="'+prefix+'ilk-dis-muayenesi-tedavi-planlamasi/">'+visit+'</a></nav>');
+ }
+ return html;
+}
+
 const notices={
 tr:"İletişim ve randevu taleplerinizi almak ve yanıtlamak için formda paylaştığınız bilgiler, gönderim zamanı ve formun gönderildiği sayfanın adres yolu Cloudflare üzerinden veri sorumlusunun Google Gmail posta kutusuna iletilir. İletiler bu posta kutusunda saklanır. Bu hizmetlerin kullanımı sırasında veriler Türkiye dışında işlenebilir. Lütfen sağlık bilgilerinizi bu formda paylaşmayın.",
 en:"To receive and respond to your enquiries and appointment requests, we send your form details, submission time and the page path via Cloudflare to the data controller’s Google Gmail mailbox. Messages are stored there. These services may process data outside Türkiye. Please do not include health information.",
@@ -68,8 +105,27 @@ function revise(html,l,p,title){
  if(!g.some(x=>x['@id']===site))g.push({'@type':'WebSite','@id':site,url:root,name:'MSc. Dt. Mehmet Taş',publisher:{'@id':root+'#hekim'},inLanguage:Object.keys(menus)});
  page.isPartOf={'@id':site};
  if(title)page.name=title;
+ const person=g.find(x=>x['@type']==='Person'&&x['@id']===root+'#hekim'),clinic=g.find(x=>x['@id']===root+'#klinik');
+ if(person&&clinic){
+   const profile=root+'hakkimda/',ref={'@id':person['@id']};
+   person.url=profile;
+   person.image=root+'assets/uploads/about/43755c61a40308e99d3c62dbdc0e9990.webp';
+   person.alternateName=['Diş Hekimi Mehmet Taş','Dt. Mehmet Taş','MSc. Dt. Mehmet Taş'];
+   const personal=['https://www.instagram.com/dtmehmettas/','https://medium.com/@dt.mehmettas'];
+   person.sameAs=[...new Set([...(person.sameAs||[]),...personal])];
+   clinic.sameAs=(clinic.sameAs||[]).filter(url=>!personal.includes(url));
+   person.workLocation={'@id':clinic['@id']};
+   if(p===prefix || p===prefix+'basinda/')page.about=ref;
+   if(p===prefix+'hakkimda/'){page.mainEntity=ref;page.about=ref;}
+   if(p===prefix+'iletisim/')page.mainEntity={'@id':clinic['@id']};
+   if(page['@type']==='MedicalWebPage'||page['@type']==='BlogPosting'){
+     if(html.includes('id="blog-yazar"'))page.author=ref;
+     if(page.headline)page.about={'@type':'Thing',name:page.headline};
+   }
+ }
+ if(identityPages[p])page.description=identityPages[p][1];
  if(p===prefix+'iletisim/')page['@type']='ContactPage';
- if(p===prefix+'hakkimda/')page['@type']='AboutPage';
+ if(p===prefix+'hakkimda/')page['@type']='ProfilePage';
  if(p.startsWith(prefix+'blog/')){const blog=g.find(x=>x['@type']==='BlogPosting');if(blog?.['@id']&&blog['@id']!==page['@id'])page.mainEntity={'@id':blog['@id']}}
  return a+JSON.stringify(data).replace(/</g,'\\u003c')+c;
  }catch{return all}
@@ -117,7 +173,7 @@ export default {async fetch(request,env,ctx){
      const loc=block.match(/<loc>([^<]+)<\/loc>/)?.[1];
      if(!loc)return block;
      const path=new URL(loc).pathname.replace(/^\/(ar|en|de|ru|fa|bg|fr|pl)\//,'/');
-     return ['/','/sayfa/kvkk-aydinlatma-metni/','/acil-dis-agrisinda-ilk-24-saat/'].includes(path)?updateDate(block):block;
+     return (loc.startsWith('https://dtmehmettas.com.tr/') && identityPages[new URL(loc).pathname]) || ['/','/hakkimda/','/iletisim/','/blog/eksik-dis-icin-3-secenek/','/sayfa/kvkk-aydinlatma-metni/','/acil-dis-agrisinda-ilk-24-saat/'].includes(path)?updateDate(block):block;
     });
   return new Response(revised,{headers:out.headers});
  }
@@ -145,7 +201,19 @@ export default {async fetch(request,env,ctx){
    const n=e.getAttribute('name');e.setAttribute('autocomplete',({fullname:'name',phone:'tel',email:'email'})[n]);
    if(!e.getAttribute('id')&&e.getAttribute('placeholder'))e.setAttribute('aria-label',e.getAttribute('placeholder'));
  }});
- const title=p==='/en/implant/'?'Dental Implants in Istanbul – Patient Guide | MSc. Dt. Mehmet Taş':p==='/en/dental-implant-tedavisi/'?'Dental Implant Procedure and Recovery | MSc. Dt. Mehmet Taş':'';
+ const title=identityPages[p]?.[0] || (p==='/en/implant/'?'Dental Implants in Istanbul – Patient Guide | MSc. Dt. Mehmet Taş':p==='/en/dental-implant-tedavisi/'?'Dental Implant Procedure and Recovery | MSc. Dt. Mehmet Taş':'');
+ const prefix=l==='tr'?'/':'/'+l+'/';
+ rewriter.on('#blog-yazar strong',{element(el){
+   el.before('<a href="'+prefix+'hakkimda/" rel="author" style="text-decoration:underline;text-underline-offset:3px">',{html:true});el.after('</a>',{html:true});
+ }});
+ if(identityPages[p])rewriter.on('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]',{element(el){el.setAttribute('content',identityPages[p][1])}});
+ if(p==='/')rewriter.on('#home-hero-title',{element(el){el.setInnerContent('Diş Hekimi <span class="text-primary-lighter">Mehmet Taş</span>',{html:true})}})
+ .on('#home-hero-description',{element(el){el.setInnerContent('MSc. Dt. Mehmet Taş, İstanbul Esenyurt’taki Özel Denttek Ağız ve Diş Sağlığı Polikliniği’nde implant tedavisi, ağız cerrahisi ve estetik diş hekimliği alanlarında çalışıyor.')}});
+ if(p==='/hakkimda/')rewriter.on('h1',{element(el){el.setInnerContent('Diş Hekimi Mehmet Taş Kimdir?')}})
+ .on('#info-section-title',{element(el){el.setInnerContent('Eğitimi ve çalışma alanları')}})
+ .on('#info-section-desc',{element(el){el.setInnerContent('Diş Hekimi Mehmet Taş, 2009’da İstanbul Üniversitesi Diş Hekimliği Fakültesi’nden mezun oldu. 2020’de İtalya’daki UniCamillus Üniversitesi’nde Oral Cerrahi ve İmplantoloji yüksek lisansını tamamladı. İstanbul Esenyurt’taki Özel Denttek Ağız ve Diş Sağlığı Polikliniği’nde çalışıyor.')}})
+ .on('a[href$="/hakkimda"].bg-primary-dark, a[href$="/hakkimda/"].bg-primary-dark',{element(el){el.setAttribute('href','/iletisim/')}})
+ .on('#info-section-button',{element(el){el.setInnerContent('Klinik adresi ve randevu')}});
  if(title)rewriter.on('title',{element(e){e.setInnerContent(title)}}).on('meta[property="og:title"],meta[name="twitter:title"]',{element(e){e.setAttribute('content',title)}});
  rewriter.on('img.logo-img',{element(e){e.setAttribute('width','700');e.setAttribute('height','132');e.setAttribute('style','height:auto')}})
  .on('img[src*="/uploads/yh/"]',{element(e){if(!e.hasAttribute('width')&&/\bsize-\d+/.test(e.getAttribute('class')||'')){e.setAttribute('width','48');e.setAttribute('height','48')}}})
@@ -157,7 +225,7 @@ export default {async fetch(request,env,ctx){
  const href=l==='tr'?'/iletisim/':'/'+l+'/iletisim/';
  e.append('<a href="'+href+'" style="position:relative;z-index:2;pointer-events:auto;display:block;margin-top:10px;color:white;text-decoration:underline;text-underline-offset:3px;font-size:14px;line-height:1.4">'+places[l]+'</a>',{html:true});
  }});
- let html=consent(revise(await out.text(),l,p,title),l,p);
+ let html=consent(identity(revise(await out.text(),l,p,title),l,p,prefix),l,p);
  if(html.includes('id="home-hero-title"'))html=html.replace('</head>',`<style>
  @media(max-width:1023px){
  main>section:first-child:has(#home-hero-title){height:auto;padding-bottom:100px}
@@ -169,7 +237,3 @@ export default {async fetch(request,env,ctx){
  </style></head>`);
  return rewriter.transform(new Response(html,{headers:out.headers}));
 }};
-
-
-
-

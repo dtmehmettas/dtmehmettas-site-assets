@@ -5,7 +5,7 @@
 ## Güncel sürüm
 
 - `cloudflare/public-snapshot/` altında 387 sayfa, 10 site haritası ve 273 kaynak bulunur. İçerikler Cloudflare tarafından işlenmiş çıktılardır. Mutlak bağlantılar canlı siteye gider.
-- `cloudflare/pages-fixes.mjs` ana alan adındaki sayfaları düzenleyen Worker kaynağıdır. Kaynak Pages projesi dtmehmettas, sürüm 5cfcb1fc-c6dc-443d-8967-c8c811538fdf. Worker sürümü e359bc3c586a466da1da7e9fa7b528c2.
+- `cloudflare/pages-fixes.mjs` ana alan adındaki sayfaları düzenleyen Worker kaynağıdır. Kaynak Pages projesi dtmehmettas, sürüm 5cfcb1fc-c6dc-443d-8967-c8c811538fdf. Worker sürümü 0f4a941bd27b469fa379eeb90d6a4c40.
 - `cloudflare/form.mjs` özel e-posta adresleri çıkarılmış form Worker'ıdır. Kurulum için FORM_FROM ve FORM_TO gizli değişkenlerini ve MAIL_DTMEHMETTAS send_email bağlamasını Cloudflare'da tanımlayın. Mevcut üretim Worker'ı kendi adres yapılandırmasını koruyor.
 - `dtmehmettas.com.tr/Index/Contact*` form Worker'ına, `dtmehmettas.com.tr/*` genel Worker'a gider. www yönlendirmesi paylaşılan ayrı bir Worker tarafından yönetilir.
 
@@ -31,3 +31,5 @@ Worker değişikliğinde önceki sürümü kaydedin, test edin, ardından yayın
 ## Otomatik doğrulama
 
 GitHub Actions her master güncellemesinde ve değişiklik isteğinde sayfa, dil bağlantısı, görsel ve form kontrollerini çalıştırır. Kontrolden geçen genel dosyalar dtmehmettas-public adıyla yedi gün saklanır. Bu iş akışı üretime erişim yetkisi kullanmaz.
+
+`cloudflare/check-identity.py` dokuz dilde hekim ve klinik ilişkisini, profil sayfalarını, iletişim saatlerini, blog yazar bağlantılarını ve eksik diş rehberinin iç bağlantılarını denetler.
