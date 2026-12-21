@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /Admin/
+Disallow: /login
+Allow: /
+
+Sitemap: https://dtmehmettas.com.tr/sitemap.xml
