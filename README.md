@@ -9,6 +9,13 @@
 - `cloudflare/form.mjs` özel e-posta adresleri çıkarılmış form Worker'ıdır. Kurulum için FORM_FROM ve FORM_TO gizli değişkenlerini ve MAIL_DTMEHMETTAS send_email bağlamasını Cloudflare'da tanımlayın. Mevcut üretim Worker'ı kendi adres yapılandırmasını koruyor.
 - `dtmehmettas.com.tr/Index/Contact*` form Worker'ına, `dtmehmettas.com.tr/*` genel Worker'a gider. www yönlendirmesi paylaşılan ayrı bir Worker tarafından yönetilir.
 
+## Yerel sayfalar (21.12.2026, GEO 3. aşama)
+
+- `cloudflare/yerel-sayfalar-worker.mjs`: Worker `dtmehmettas-yerel-sayfalar` kaynağı. Rotalar: `dtmehmettas.com.tr/beylikduzu-dis-hekimi*`, `/esenyurt-dis-hekimi*`, `/sitemap-tr.xml`, `/llms.txt`. Service binding `FIXES` → `dtmehmettas-pages-fixes`.
+- Sayfalar canlı "ilk muayene" sayfasından üretilir (Pages'e dosya eklenmedi); sitemap-tr ve llms.txt'ye iki adres eklenir. Hata olursa özgün siteye düşer.
+- `cloudflare/yerel-sayfalar-cikti/`: iki sayfanın 21.12.2026 tarihli canlı çıktısı (kayıt amaçlı; `public-snapshot` dışında tutuldu, `check-output.py`'yi etkilemez).
+- Geri alma: Cloudflare'de bu 4 rotayı silmek yeterli; sayfalar 404'e döner, başka bir şey etkilenmez.
+
 ## Kontrol
 
 Python 3.10+ ve Node.js 22+ ile depo kökünden çalıştırın.
