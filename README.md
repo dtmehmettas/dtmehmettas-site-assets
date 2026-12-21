@@ -27,3 +27,7 @@ node test-form.mjs
 GitHub'a gönderim üretimi değiştirmez. Pages'in asıl oluşturma kaynakları ve geçmiş yönlendirme kuralları bu arşivden kurtarılamaz. Proje kökünü yayın dizini olarak seçmeyin. Bu kopyayı yeni bir Pages önizlemesine taşırken HTML üzerinde aynı düzeltmeleri ikinci kez uygulamayın. Önizlemeyi indekslemeye kapatın ve form gönderimini engelleyin. Eski yönlendirmeleri, hata sayfasını, güvenlik başlıklarını ve Worker rotalarını ayrıca doğrulayın.
 
 Worker değişikliğinde önceki sürümü kaydedin, test edin, ardından yayınlayın. Sorun halinde Cloudflare Workers sürüm geçmişinden önceki çalışan sürüme dönün. Depoya e-posta bağlama hedefleri, API anahtarları veya hasta verileri koymayın.
+
+## Otomatik doğrulama
+
+GitHub Actions her master güncellemesinde ve değişiklik isteğinde sayfa, dil bağlantısı, görsel ve form kontrollerini çalıştırır. Kontrolden geçen genel dosyalar dtmehmettas-public adıyla yedi gün saklanır. Bu iş akışı üretime erişim yetkisi kullanmaz.
